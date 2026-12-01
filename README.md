@@ -17,17 +17,36 @@ O CYNFRA demonstra, em laboratório, uma arquitetura de rede corporativa entre m
 
 ```mermaid
 flowchart LR
-  M["MikroTik — Matriz"] <-->|"Fibra · OSPF custo 10"| F["MikroTik — Filial"]
+  subgraph MATRIZ["MATRIZ"]
+    direction TB
+    M["MikroTik — Matriz"]
+    A["LAN Matriz · VLAN 10"]
+    WM["Windows Server — Matriz"]
+    D["Debian — Zabbix + Grafana"]
+    M --- A
+    A --- WM
+    A --- D
+  end
+
+  subgraph FILIAL["FILIAL"]
+    direction TB
+    F["MikroTik — Filial"]
+    B["LAN Filial · VLAN 20"]
+    WF["Windows Server — Filial"]
+    F --- B
+    B --- WF
+  end
+
+  M <-->|"Fibra · OSPF custo 10"| F
   M <-->|"Rádio · OSPF custo 100"| F
-  M --- A["LAN Matriz · VLAN 10"]
-  F --- B["LAN Filial · VLAN 20"]
-  A --- S["Cisco Catalyst / ESXi"]
-  B --- S
-  S --- W["Windows Server / Client"]
-  S --- D["Debian · Zabbix · Grafana"]
 ```
 
-Diagrama lógico simplificado: o host ESXi é compartilhado pelo ambiente virtualizado.
+Diagrama lógico simplificado. O switch Cisco Catalyst e o host VMware ESXi são compartilhados pela infraestrutura física; a separação entre matriz e filial é realizada pelas VLANs 10 e 20.
+
+| Unidade | VLAN | Máquinas virtuais |
+|---|---|---|
+| Matriz | 10 | Windows Server e Debian (Zabbix + Grafana) |
+| Filial | 20 | Windows Server |
 
 ## Principais implementações
 
