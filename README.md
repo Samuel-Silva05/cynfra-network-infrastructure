@@ -88,6 +88,21 @@ Os resultados são de laboratório, não constituem SLA. O tempo exato de conver
 
 Os cinco dashboards candidatos estão disponíveis em [Dashboards Grafana](dashboards/README.md): MikroTik, antenas, switch, servidores e NOC geral. Os arquivos ainda não foram homologados no ambiente final. A [galeria de evidências](evidencias/README.md) contém sete capturas reais do TCC. Os PDFs ainda precisam ser anexados.
 
+## Configuração e automação
+
+A pasta [scripts](scripts/README.md) reúne os registros públicos de RouterOS, Cisco IOS e automação Python via API Zabbix, com referências aos apêndices do TCC e instruções de validação.
+
+| Material | Arquivo |
+|---|---|
+| MikroTik matriz | [matriz.rsc](scripts/mikrotik/matriz.rsc) |
+| MikroTik filial | [filial.rsc](scripts/mikrotik/filial.rsc) |
+| Cisco Catalyst | [switch-core.txt](scripts/cisco/switch-core.txt) |
+| Alertas gerais Zabbix | [cynfra_alertas.py](scripts/zabbix/cynfra_alertas.py) |
+| Alertas das antenas | [cynfra_alertas_radios_zabbix.py](scripts/zabbix/cynfra_alertas_radios_zabbix.py) |
+| Debian e observabilidade | [Documentação](scripts/debian/README.md) |
+
+Os registros de rede são referências sanitizadas, não backups completos. Os scripts Python requerem validação no ambiente de destino; o Compose original do Debian não foi recuperado.
+
 ## Evidências visuais
 
 ### MikroTik — mapa visual das portas
