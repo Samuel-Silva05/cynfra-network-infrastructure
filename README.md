@@ -1,0 +1,72 @@
+# CYNFRA | Network Infrastructure & Observability
+
+![OSPF](https://img.shields.io/badge/OSPF-Routing-0078D4)
+![MikroTik](https://img.shields.io/badge/MikroTik-RouterOS-293239)
+![Cisco](https://img.shields.io/badge/Cisco-Switching-049FD9)
+![Zabbix](https://img.shields.io/badge/Zabbix-Monitoring-D40000)
+![Grafana](https://img.shields.io/badge/Grafana-Observability-F46800)
+![VMware](https://img.shields.io/badge/VMware-ESXi-607078)
+
+Projeto de conclusão do curso Técnico em Redes de Computadores — **SENAI São Caetano do Sul**, em parceria com a **CTI Brasil** (2026).
+
+## Visão geral
+
+O CYNFRA demonstra, em laboratório, uma arquitetura de rede corporativa entre matriz e filial, com redundância de conectividade, segmentação lógica, segurança, virtualização e monitoramento centralizado.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  M["MikroTik — Matriz"] <-->|"Fibra · OSPF custo 10"| F["MikroTik — Filial"]
+  M <-->|"Rádio · OSPF custo 100"| F
+  M --- A["LAN Matriz · VLAN 10"]
+  F --- B["LAN Filial · VLAN 20"]
+  A --- S["Cisco Catalyst / ESXi"]
+  B --- S
+  S --- W["Windows Server / Client"]
+  S --- D["Debian · Zabbix · Grafana"]
+```
+
+Diagrama lógico simplificado: o host ESXi é compartilhado pelo ambiente virtualizado.
+
+## Principais implementações
+
+- Roteamento dinâmico OSPF e redundância entre fibra óptica e rádio Ubiquiti PowerBeam M5.
+- Segmentação lógica com VLANs 10 e 20 e switching Cisco Catalyst.
+- Controle de acesso com regras de firewall e tradução de endereços.
+- Virtualização VMware ESXi; serviços Windows Server (AD DS, DNS, DHCP, IIS).
+- Debian, Docker, MariaDB, Zabbix e Grafana.
+- Monitoramento por SNMP e Zabbix Agent, dashboards operacionais e alertas por e-mail.
+
+## Resultados observados
+
+| Teste | Resultado documentado |
+|---|---|
+| Adjacências OSPF | FULL |
+| Failover e failback | Demonstrados conforme TCC |
+| Ping matriz–filial | 6/6 respostas; 0% de perda na amostra |
+| Firewall | Telnet bloqueado; ICMP preservado |
+| Monitoramento | 8 hosts na captura: 5 SNMP e 3 agentes |
+| Rádio | CCQ de 99% nas amostras registradas |
+
+Os resultados são de laboratório, não constituem SLA. O tempo exato de convergência não foi medido.
+
+## Documentação e evidências
+
+A versão pública em PDF, o carrossel, as capturas reais e o JSON de dashboard fazem parte do kit de portfólio e ainda precisam ser anexados ao repositório.
+
+## Créditos
+
+**Equipe CYNFRA:** Aleffe Lima, Emilly Linardi, Marcos Angelo, Mateus Vasconcelos, Samuel Silva e Vinicius Chiorato.
+
+**Orientadores:** Thiago Kurimoto e Matheus Lino.
+
+**Mentores:** Jeison Trevisan, Marcos Cheles e Will Oliveira.
+
+**Instituições:** SENAI São Caetano do Sul e CTI Brasil.
+
+Fonte técnica: TCC CYNFRA atualizado em 30/11/2026, capítulos 3–7 e anexos A–D.
+
+## Divulgação responsável
+
+Este repositório é uma apresentação acadêmica de portfólio. Não inclui credenciais, exports completos de equipamentos ou configurações de produção. Nenhuma licença de redistribuição foi presumida.
