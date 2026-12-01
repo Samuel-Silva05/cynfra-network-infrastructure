@@ -22,7 +22,7 @@ flowchart LR
     M["MikroTik — Matriz"]
     A["LAN Matriz · VLAN 10"]
     WM["Windows Server — Matriz"]
-    D["Debian — Zabbix + Grafana"]
+    D["Debian — Zabbix Server + Grafana"]
     M --- A
     A --- WM
     A --- D
@@ -39,14 +39,20 @@ flowchart LR
 
   M <-->|"Fibra · OSPF custo 10"| F
   M <-->|"Rádio · OSPF custo 100"| F
+  WM -.->|"Monitoramento"| D
+  WF -.->|"Monitoramento remoto"| D
+  M -.->|"SNMP"| D
+  F -.->|"SNMP"| D
 ```
 
 Diagrama lógico simplificado. O switch Cisco Catalyst e o host VMware ESXi são compartilhados pela infraestrutura física; a separação entre matriz e filial é realizada pelas VLANs 10 e 20.
 
-| Unidade | VLAN | Máquinas virtuais |
-|---|---|---|
-| Matriz | 10 | Windows Server e Debian (Zabbix + Grafana) |
-| Filial | 20 | Windows Server |
+| Unidade | VLAN | Máquinas virtuais | Monitoramento e visualização |
+|---|---|---|---|
+| Matriz | 10 | Windows Server e Debian | Zabbix e Grafana — hospedagem local no Debian |
+| Filial | 20 | Windows Server | Zabbix e Grafana — serviços centralizados na matriz |
+
+O Zabbix Server e o Grafana são hospedados exclusivamente no Debian da matriz. Ambas as unidades são monitoradas pela mesma instância centralizada do Zabbix, e seus indicadores são visualizados no Grafana. A filial não necessita de uma instância própria desses servidores. As linhas pontilhadas representam fluxos lógicos de monitoramento, não enlaces físicos.
 
 ## Principais implementações
 
@@ -55,7 +61,7 @@ Diagrama lógico simplificado. O switch Cisco Catalyst e o host VMware ESXi são
 - Controle de acesso com regras de firewall e tradução de endereços.
 - Virtualização VMware ESXi; serviços Windows Server (AD DS, DNS, DHCP, IIS).
 - Debian, Docker, MariaDB, Zabbix e Grafana.
-- Monitoramento por SNMP e Zabbix Agent, dashboards operacionais e alertas por e-mail.
+- Monitoramento centralizado da matriz e filial por SNMP e Zabbix Agent, dashboards operacionais no Grafana e alertas por e-mail; Zabbix Server e Grafana hospedados no Debian da matriz.
 
 ## Resultados observados
 
