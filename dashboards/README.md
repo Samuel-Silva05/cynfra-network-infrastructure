@@ -34,4 +34,4 @@ Fonte: CYNFRA_TCC_Atualizado.pdf, 30/11/2026, Anexo B.
 | Switch | Figuras 29–30 (p. 30) | O JSON candidato possui uma linha de estados de 48 portas; o desenho frontal mostrado na figura 30 ainda precisa do export final |
 | NOC geral | Sem captura própria confirmada | Novo modelo consolidado, não confundir com os prints históricos |
 
-A pasta de galeria com sete capturas reais e um README de apresentação foi preparada separadamente; os PNGs ainda precisam ser enviados ao GitHub.
+As sete capturas reais estão disponíveis na [galeria de evidências](../evidencias/README.md).
