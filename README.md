@@ -78,6 +78,13 @@ Os resultados são de laboratório, não constituem SLA. O tempo exato de conver
 
 ## Documentação e evidências
 
+| Documento | Descrição |
+|---|---|
+| [Arquitetura e infraestrutura](docs/arquitetura.md) | Topologia física e lógica, OSPF, VLANs e serviços |
+| [Monitoramento e observabilidade](docs/monitoramento.md) | Zabbix, Grafana, SNMP, agentes e alertas |
+| [Testes e validação](docs/validacao.md) | Failover, failback, conectividade e resultados |
+| [Dashboards Grafana](dashboards/README.md) | Orientações de importação e configuração |
+
 A versão pública em PDF, o carrossel, as capturas reais e o JSON de dashboard fazem parte do kit de portfólio e ainda precisam ser anexados ao repositório.
 
 ## Créditos
