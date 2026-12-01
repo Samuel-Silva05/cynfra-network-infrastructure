@@ -85,7 +85,7 @@ Os resultados são de laboratório, não constituem SLA. O tempo exato de conver
 | [Testes e validação](docs/validacao.md) | Failover, failback, conectividade e resultados |
 | [Dashboards Grafana](dashboards/README.md) | Orientações de importação e configuração |
 
-A versão pública em PDF, o carrossel, as capturas reais e o JSON de dashboard fazem parte do kit de portfólio e ainda precisam ser anexados ao repositório.
+Os cinco dashboards candidatos estão disponíveis em [Dashboards Grafana](dashboards/README.md): MikroTik, antenas, switch, servidores e NOC geral. Os arquivos ainda não foram homologados no ambiente final. As evidências PNG e os PDFs ainda precisam ser anexados.
 
 ## Créditos
 
