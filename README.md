@@ -84,8 +84,25 @@ Os resultados são de laboratório, não constituem SLA. O tempo exato de conver
 | [Monitoramento e observabilidade](docs/monitoramento.md) | Zabbix, Grafana, SNMP, agentes e alertas |
 | [Testes e validação](docs/validacao.md) | Failover, failback, conectividade e resultados |
 | [Dashboards Grafana](dashboards/README.md) | Orientações de importação e configuração |
+| [Galeria de evidências](evidencias/README.md) | Capturas reais do monitoramento e dos mapas físicos |
 
-Os cinco dashboards candidatos estão disponíveis em [Dashboards Grafana](dashboards/README.md): MikroTik, antenas, switch, servidores e NOC geral. Os arquivos ainda não foram homologados no ambiente final. As evidências PNG e os PDFs ainda precisam ser anexados.
+Os cinco dashboards candidatos estão disponíveis em [Dashboards Grafana](dashboards/README.md): MikroTik, antenas, switch, servidores e NOC geral. Os arquivos ainda não foram homologados no ambiente final. A [galeria de evidências](evidencias/README.md) contém sete capturas reais do TCC. Os PDFs ainda precisam ser anexados.
+
+## Evidências visuais
+
+### MikroTik — mapa visual das portas
+
+![Mapa visual MikroTik](evidencias/02_mikrotik_mapa_visual.png)
+
+### Cisco Catalyst — mapa de 48 portas
+
+![Mapa visual Cisco](evidencias/06_switch_mapa_48_portas.png)
+
+### Antenas — matriz e filial
+
+![Monitoramento das antenas](evidencias/03_antenas.png)
+
+[Ver galeria completa de evidências](evidencias/README.md). As capturas correspondem ao TCC e não à homologação dos JSONs candidatos.
 
 ## Créditos
 
