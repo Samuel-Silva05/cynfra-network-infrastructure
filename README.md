@@ -92,43 +92,7 @@ O ponto alto do projeto é um **gêmeo digital isométrico** da infraestrutura, 
 
 ## 🏗️ Arquitetura
 
-```mermaid
-flowchart TB
-  subgraph MATRIZ["MATRIZ · LAN 10.1.0.0/24 · VLAN 10"]
-    direction LR
-    RM["MikroTik RB760iGS · Matriz"]
-    SW["Cisco Catalyst WS-C2960S-48TD-L"]
-    ESX["VMware ESXi"]
-    DEB["Debian · Zabbix, Grafana, MariaDB, Site"]
-    WM["Windows Server Matriz · AD DS, DNS, DHCP, IIS"]
-    WF["Windows Server Filial · DNS, DHCP, IIS · VLAN 20"]
-    RM ---|"VLAN 10"| SW
-    SW ---|"Trunk 10 + 20"| ESX
-    ESX --- DEB
-    ESX --- WM
-    ESX --- WF
-  end
-
-  subgraph FILIAL["FILIAL · LAN 10.2.0.0/24 · VLAN 20"]
-    RF["MikroTik RB760iGS · Filial"]
-  end
-
-  RM <-->|"Fibra · custo 10"| RF
-  RM <-->|"Rádio · custo 100"| RF
-  RF ---|"VLAN 20"| SW
-
-  classDef rt fill:#0b1b45,stroke:#36d1ff,color:#e8f0ff
-  classDef sw fill:#0b1b45,stroke:#1BA0D7,color:#e8f0ff
-  classDef vm fill:#101a33,stroke:#9b8cff,color:#e8f0ff
-  classDef mon fill:#2a0d10,stroke:#D40000,color:#ffe8e8
-  class RM,RF rt
-  class SW,ESX sw
-  class WM,WF vm
-  class DEB mon
-  linkStyle 5 stroke:#36d1ff,stroke-width:3px
-  linkStyle 6 stroke:#ffc36b,stroke-width:2px,stroke-dasharray:6 4
-  linkStyle 1 stroke:#ff5fb8,stroke-width:2px
-```
+<p align="center"><img src="assets/topologia.svg" alt="Topologia real do Cynfra: MikroTik da matriz e da filial ligados por fibra (custo 10) e rádio PowerBeam M5 (custo 100), switch Cisco 2960-S, host ESXi e as VMs Debian, WinSrv Matriz e WinSrv Filial" width="100%"></p>
 
 | Unidade | VLAN | Rede | Gateway | Servidores |
 |---|:---:|---|---|---|
