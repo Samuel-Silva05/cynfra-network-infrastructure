@@ -94,27 +94,27 @@ O ponto alto do projeto é um **gêmeo digital isométrico** da infraestrutura, 
 
 ```mermaid
 flowchart LR
-  subgraph MATRIZ["🏢 MATRIZ · LAN 10.1.0.0/24 · VLAN 10"]
+  subgraph MATRIZ["MATRIZ · LAN 10.1.0.0/24 · VLAN 10"]
     direction TB
-    RM["MikroTik RB760iGS<br/>Matriz"]
-    SW["Cisco Catalyst<br/>WS-C2960S-48TD-L"]
+    RM["MikroTik RB760iGS · Matriz"]
+    SW["Cisco Catalyst WS-C2960S-48TD-L"]
     ESX["VMware ESXi"]
-    DEB["🐧 Debian<br/>Zabbix · Grafana · MariaDB · Site"]
-    WM["🪟 Windows Server Matriz<br/>AD DS · DNS · DHCP · IIS"]
-    WF["🪟 Windows Server Filial<br/>DNS · DHCP · IIS · VLAN 20"]
+    DEB["Debian · Zabbix, Grafana, MariaDB, Site"]
+    WM["Windows Server Matriz · AD DS, DNS, DHCP, IIS"]
+    WF["Windows Server Filial · DNS, DHCP, IIS · VLAN 20"]
     RM ---|"VLAN 10"| SW
-    SW ===|"Trunk 802.1Q · 10 + 20"| ESX
+    SW ---|"Trunk 802.1Q · VLANs 10 e 20"| ESX
     ESX --- DEB
     ESX --- WM
     ESX --- WF
   end
 
-  subgraph FILIAL["🏬 FILIAL · LAN 10.2.0.0/24 · VLAN 20"]
-    RF["MikroTik RB760iGS<br/>Filial"]
+  subgraph FILIAL["FILIAL · LAN 10.2.0.0/24 · VLAN 20"]
+    RF["MikroTik RB760iGS · Filial"]
   end
 
-  RM <==>|"Fibra óptica · OSPF custo 10 · principal"| RF
-  RM <-.->|"Rádio PowerBeam M5 · OSPF custo 100 · contingência"| RF
+  RM <-->|"Fibra óptica · OSPF custo 10 · principal"| RF
+  RM <-->|"Rádio PowerBeam M5 · OSPF custo 100 · contingência"| RF
   RF ---|"VLAN 20"| SW
 
   classDef rt fill:#0b1b45,stroke:#36d1ff,color:#e8f0ff
@@ -125,6 +125,9 @@ flowchart LR
   class SW,ESX sw
   class WM,WF vm
   class DEB mon
+  linkStyle 5 stroke:#36d1ff,stroke-width:3px
+  linkStyle 6 stroke:#ffc36b,stroke-width:2px,stroke-dasharray:6 4
+  linkStyle 1 stroke:#ff5fb8,stroke-width:2px
 ```
 
 | Unidade | VLAN | Rede | Gateway | Servidores |
