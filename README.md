@@ -7,7 +7,7 @@
 **Rede corporativa matriz–filial com roteamento OSPF redundante, VLANs, virtualização e monitoramento centralizado, apresentada em um gêmeo digital isométrico interativo.**
 
 <a href="https://samuel-silva05.github.io/cynfra-network-infrastructure/gemeo-digital/"><img src="https://img.shields.io/badge/▶_Abrir_o_gêmeo_digital-1f6bff?style=for-the-badge" alt="Abrir o gêmeo digital"></a>
-<a href="https://www.canva.com/design/DAHb1a7v3O0/uEJpuMidlXMZ30-cZnf18w/edit"><img src="https://img.shields.io/badge/Slides_da_apresentação-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Slides"></a>
+<a href="https://canva.link/7szcevst8m9hiuy"><img src="https://img.shields.io/badge/Slides_da_apresentação-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Slides"></a>
 <a href="docs/arquitetura.md"><img src="https://img.shields.io/badge/Documentação-0b1b45?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentação"></a>
 
 ![OSPF](https://img.shields.io/badge/OSPF-Roteamento_dinâmico-0078D4?style=flat-square)
