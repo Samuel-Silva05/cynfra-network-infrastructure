@@ -234,13 +234,13 @@ cynfra-network-infrastructure/
 
 | Função | Integrantes |
 |---|---|
-| 🛠️ **Development Team** | Aleffe Lima · Marcos Angelo · Mateus Vasconcelos · **Samuel Silva** |
+| 🛠️ **Development Team** | Aleffe Lima · Daniel Soares · Marcos Angelo · Mateus Vasconcelos · Samuel Silva |
 | 🧭 **Scrum Master** | Emilly Linardi |
 | 🎯 **Product Owner** | Vinicius Chiorato |
 | 🎓 **Orientadores** | Thiago Kurimoto · Matheus Lino |
 | 🤝 **Mentores** | Jeison Trevisan · Marcos Cheles · Will Oliveira |
 
-**SENAI São Caetano do Sul** · **CTI Brasil** (empresa proponente e mentora)
+**SENAI São Caetano do Sul - Paulo Antônio Skaf** · **CTI Brasil - Soluções Corporativas em Conectividade** (empresa proponente e mentora)
 
 </div>
 
