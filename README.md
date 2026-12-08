@@ -240,7 +240,7 @@ cynfra-network-infrastructure/
 | 🎓 **Orientadores** | Thiago Kurimoto · Matheus Lino |
 | 🤝 **Mentores** | Jeison Trevisan · Marcos Cheles · Will Oliveira |
 
-**SENAI São Caetano do Sul - Paulo Antônio Skaf** | **CTI Brasil - Soluções Corporativas em Conectividade** (empresa proponente e mentora do projeto)
+**SENAI São Caetano do Sul - Paulo Antônio Skaf** | **CTI Brasil - Soluções Corporativas em Conectividade** (empresa proponente e mentora)
 
 </div>
 
