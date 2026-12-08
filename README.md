@@ -1,136 +1,282 @@
-# CYNFRA | Network Infrastructure & Observability
+<div align="center">
 
-![OSPF](https://img.shields.io/badge/OSPF-Routing-0078D4)
-![MikroTik](https://img.shields.io/badge/MikroTik-RouterOS-293239)
-![Cisco](https://img.shields.io/badge/Cisco-Switching-049FD9)
-![Zabbix](https://img.shields.io/badge/Zabbix-Monitoring-D40000)
-![Grafana](https://img.shields.io/badge/Grafana-Observability-F46800)
-![VMware](https://img.shields.io/badge/VMware-ESXi-607078)
+<img src="assets/logo.png" alt="Logo Cynfra" width="120">
 
-Projeto de conclusão do curso Técnico em Redes de Computadores — **SENAI São Caetano do Sul**, em parceria com a **CTI Brasil** (2026).
+# Cynfra · Infraestrutura de Rede & Observabilidade
 
-## Visão geral
+**Rede corporativa matriz–filial com roteamento OSPF redundante, VLANs, virtualização e monitoramento centralizado, apresentada em um gêmeo digital isométrico interativo.**
 
-O CYNFRA demonstra, em laboratório, uma arquitetura de rede corporativa entre matriz e filial, com redundância de conectividade, segmentação lógica, segurança, virtualização e monitoramento centralizado.
+<a href="https://samuel-silva05.github.io/cynfra-network-infrastructure/gemeo-digital/"><img src="https://img.shields.io/badge/▶_Abrir_o_gêmeo_digital-1f6bff?style=for-the-badge" alt="Abrir o gêmeo digital"></a>
+<a href="https://www.canva.com/design/DAHb1a7v3O0/uEJpuMidlXMZ30-cZnf18w/edit"><img src="https://img.shields.io/badge/Slides_da_apresentação-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Slides"></a>
+<a href="docs/arquitetura.md"><img src="https://img.shields.io/badge/Documentação-0b1b45?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentação"></a>
 
-## Arquitetura
+![OSPF](https://img.shields.io/badge/OSPF-Roteamento_dinâmico-0078D4?style=flat-square)
+![MikroTik](https://img.shields.io/badge/MikroTik-RouterOS_7-293239?style=flat-square&logo=mikrotik&logoColor=white)
+![Cisco](https://img.shields.io/badge/Cisco-Catalyst_2960--S-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
+![Ubiquiti](https://img.shields.io/badge/Ubiquiti-PowerBeam_M5-0559C9?style=flat-square&logo=ubiquiti&logoColor=white)
+![VMware](https://img.shields.io/badge/VMware-ESXi-607078?style=flat-square&logo=vmware&logoColor=white)
+![Windows Server](https://img.shields.io/badge/Windows_Server-AD_DS_·_DNS_·_DHCP_·_IIS-0078D4?style=flat-square)
+![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white)
+![Zabbix](https://img.shields.io/badge/Zabbix-7.0-D40000?style=flat-square&logo=zabbix&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+
+<sub>Projeto de conclusão do Técnico em Redes de Computadores · <b>SENAI São Caetano do Sul</b> × <b>CTI Brasil</b> · set–dez/2026</sub>
+
+<br>
+
+<img src="assets/failover.gif" alt="Gêmeo digital simulando a queda da fibra e o failover OSPF para o rádio" width="100%">
+
+<sub><i>Gêmeo digital: a fibra cai, o OSPF desvia o tráfego para o rádio PTP e a rota volta à fibra quando ela se restabelece.</i></sub>
+
+</div>
+
+---
+
+## 📑 Sumário
+
+- [Visão geral](#-visão-geral)
+- [Gêmeo digital interativo](#-gêmeo-digital-interativo)
+- [Arquitetura](#️-arquitetura)
+- [O que foi implementado](#️-o-que-foi-implementado)
+- [Resultados](#-resultados)
+- [Monitoramento e dashboards](#-monitoramento-e-dashboards)
+- [Configurações e automação](#-configurações-e-automação)
+- [Estrutura do repositório](#-estrutura-do-repositório)
+- [Equipe](#-equipe)
+
+---
+
+## 🎯 Visão geral
+
+O **Cynfra** reproduz em laboratório a rede de uma empresa com **duas unidades (matriz e filial)**. O desafio proposto pela CTI Brasil:
+
+- 🔁 **Manter as unidades conectadas mesmo com falha de enlace**: fibra óptica como rota principal e rádio PTP como contingência, com OSPF.
+- 🧩 **Segmentar a rede** com VLANs e centralizar os serviços em um único host de virtualização.
+- 📏 **Validar MTU de 2000 bytes** nos enlaces ponto a ponto, testando fragmentação e perda.
+- 🔒 **Restringir a gerência** dos equipamentos e bloquear protocolos inseguros.
+- 📊 **Monitorar tudo de forma centralizada**, com dashboards e alertas.
+- ♻️ **Criar um modelo reutilizável** para futuras unidades.
+
+---
+
+## 🧭 Gêmeo digital interativo
+
+O ponto alto do projeto é um **gêmeo digital isométrico** da infraestrutura, feito em HTML, SVG e JavaScript puro, sem dependências. Ele funciona como um painel único para o técnico.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/gemeo-planta.png" alt="Planta isométrica da matriz e da filial"></td>
+<td width="50%"><img src="assets/gemeo-vms.png" alt="Vista do ESXi e das máquinas virtuais"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Planta das unidades</b> · equipamentos, enlaces e VLANs</sub></td>
+<td align="center"><sub><b>ESXi e VMs</b> · vSwitch0, port groups e serviços</sub></td>
+</tr>
+</table>
+
+| Recurso | Descrição |
+|---|---|
+| 🗺️ **Duas vistas isométricas** | Planta física da matriz e da filial, e a vista lógica do ESXi com vSwitch0 e as 3 VMs |
+| 🔀 **Simulação de OSPF** | Derrube a fibra ou o rádio e veja a rota mudar (custo 10 × 100), com linha do tempo de eventos |
+| ▶️ **Demonstração guiada** | Roteiro automático de failover e failback em ~40 segundos |
+| 🖱️ **Ativos clicáveis** | Cada equipamento abre a página real: WebFig do MikroTik, ESXi, PowerBeam, switch Cisco, Zabbix e Grafana |
+| 🖥️ **Consoles** | SSH no Debian e RDP nos Windows Server (simulados, ou reais via Guacamole/ttyd) |
+| 🟢 **Modo ao vivo** | Integração com a **API do Zabbix 7.0**: status dos hosts, alertas por severidade e estado real dos enlaces |
+| 📈 **Painéis do Grafana** | Dashboards por equipamento e painéis incorporados na página |
+| 💾 **Configuração única** | Endereços salvos no navegador ou fixados no arquivo, sem guardar senhas |
+
+> **[▶ Abrir o gêmeo digital](https://samuel-silva05.github.io/cynfra-network-infrastructure/gemeo-digital/)**. Fora do laboratório ele roda no modo **Simulação**. O modo ao vivo e os acessos aos equipamentos exigem a rede do lab. Detalhes em [docs/gemeo-digital.md](docs/gemeo-digital.md).
+
+---
+
+## 🏗️ Arquitetura
 
 ```mermaid
 flowchart LR
-  subgraph MATRIZ["MATRIZ"]
+  subgraph MATRIZ["🏢 MATRIZ · LAN 10.1.0.0/24 · VLAN 10"]
     direction TB
-    M["MikroTik — Matriz"]
-    A["LAN Matriz · VLAN 10"]
-    WM["Windows Server — Matriz"]
-    D["Debian — Zabbix Server + Grafana"]
-    M --- A
-    A --- WM
-    A --- D
+    RM["MikroTik RB760iGS<br/>Matriz"]
+    SW["Cisco Catalyst<br/>WS-C2960S-48TD-L"]
+    ESX["VMware ESXi"]
+    DEB["🐧 Debian<br/>Zabbix · Grafana · MariaDB · Site"]
+    WM["🪟 Windows Server Matriz<br/>AD DS · DNS · DHCP · IIS"]
+    WF["🪟 Windows Server Filial<br/>DNS · DHCP · IIS · VLAN 20"]
+    RM ---|"VLAN 10"| SW
+    SW ===|"Trunk 802.1Q · 10 + 20"| ESX
+    ESX --- DEB
+    ESX --- WM
+    ESX --- WF
   end
 
-  subgraph FILIAL["FILIAL"]
-    direction TB
-    F["MikroTik — Filial"]
-    B["LAN Filial · VLAN 20"]
-    WF["Windows Server — Filial"]
-    F --- B
-    B --- WF
+  subgraph FILIAL["🏬 FILIAL · LAN 10.2.0.0/24 · VLAN 20"]
+    RF["MikroTik RB760iGS<br/>Filial"]
   end
 
-  M <-->|"Fibra · OSPF custo 10"| F
-  M <-->|"Rádio · OSPF custo 100"| F
-  WM -.->|"Monitoramento"| D
-  WF -.->|"Monitoramento remoto"| D
-  M -.->|"SNMP"| D
-  F -.->|"SNMP"| D
+  RM <==>|"Fibra óptica · OSPF custo 10 · principal"| RF
+  RM <-.->|"Rádio PowerBeam M5 · OSPF custo 100 · contingência"| RF
+  RF ---|"VLAN 20"| SW
+
+  classDef rt fill:#0b1b45,stroke:#36d1ff,color:#e8f0ff
+  classDef sw fill:#0b1b45,stroke:#1BA0D7,color:#e8f0ff
+  classDef vm fill:#101a33,stroke:#9b8cff,color:#e8f0ff
+  classDef mon fill:#2a0d10,stroke:#D40000,color:#ffe8e8
+  class RM,RF rt
+  class SW,ESX sw
+  class WM,WF vm
+  class DEB mon
 ```
 
-Diagrama lógico simplificado. O switch Cisco Catalyst e o host VMware ESXi são compartilhados pela infraestrutura física; a separação entre matriz e filial é realizada pelas VLANs 10 e 20.
+| Unidade | VLAN | Rede | Gateway | Servidores |
+|---|:---:|---|---|---|
+| **Matriz** | 10 | `10.1.0.0/24` | `10.1.0.1` | Windows Server (AD DS, DNS, DHCP, IIS) · Debian (Zabbix, Grafana) |
+| **Filial** | 20 | `10.2.0.0/24` | `10.2.0.1` | Windows Server (DNS, DHCP, IIS), virtualizado no ESXi da matriz |
 
-| Unidade | VLAN | Máquinas virtuais | Monitoramento e visualização |
-|---|---|---|---|
-| Matriz | 10 | Windows Server e Debian | Zabbix e Grafana — hospedagem local no Debian |
-| Filial | 20 | Windows Server | Zabbix e Grafana — serviços centralizados na matriz |
+| Enlace WAN | Rede | Custo OSPF | Papel |
+|---|---|:---:|---|
+| 🟦 Fibra óptica | `10.2.10.0/30` | **10** | Rota principal |
+| 🟨 Rádio PTP (PowerBeam M5) | `10.1.10.0/29` | **100** | Contingência automática |
 
-O Zabbix Server e o Grafana são hospedados exclusivamente no Debian da matriz. Ambas as unidades são monitoradas pela mesma instância centralizada do Zabbix, e seus indicadores são visualizados no Grafana. A filial não necessita de uma instância própria desses servidores. As linhas pontilhadas representam fluxos lógicos de monitoramento, não enlaces físicos.
+**Switch Cisco:** portas 1–23 na VLAN 10 · porta 24 em trunk para o ESXi · portas 25–48 na VLAN 20.
 
-## Principais implementações
+📄 Mais detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
-- Roteamento dinâmico OSPF e redundância entre fibra óptica e rádio Ubiquiti PowerBeam M5.
-- Segmentação lógica com VLANs 10 e 20 e switching Cisco Catalyst.
-- Controle de acesso com regras de firewall e tradução de endereços.
-- Virtualização VMware ESXi; serviços Windows Server (AD DS, DNS, DHCP, IIS).
-- Debian, Docker, MariaDB, Zabbix e Grafana.
-- Monitoramento centralizado da matriz e filial por SNMP e Zabbix Agent, dashboards operacionais no Grafana e alertas por e-mail; Zabbix Server e Grafana hospedados no Debian da matriz.
+---
 
-## Resultados observados
+## ⚙️ O que foi implementado
 
-| Teste | Resultado documentado |
+<table>
+<tr>
+<td valign="top" width="50%">
+
+**🌐 Rede e roteamento**
+- OSPF com fibra principal e rádio de contingência
+- Enlaces ponto a ponto com MTU 2000
+- VLANs 10 e 20 com trunk 802.1Q
+- Firewall e NAT nos MikroTik
+- Telnet, FTP e API desativados nos roteadores
+
+</td>
+<td valign="top" width="50%">
+
+**🖥️ Servidores e observabilidade**
+- Virtualização com VMware ESXi
+- Windows Server: AD DS, DNS, DHCP e IIS
+- Debian com Docker, MariaDB e site institucional
+- Zabbix 7.0 via SNMP e Zabbix Agent
+- Dashboards no Grafana e alertas por e-mail
+
+</td>
+</tr>
+</table>
+
+---
+
+## 📊 Resultados
+
+| Teste | Resultado |
 |---|---|
-| Adjacências OSPF | FULL |
-| Failover e failback | Demonstrados conforme TCC |
-| Ping matriz–filial | 6/6 respostas; 0% de perda na amostra |
-| Firewall | Telnet bloqueado; ICMP preservado |
-| Monitoramento | 8 hosts na captura: 5 SNMP e 3 agentes |
-| Rádio | CCQ de 99% nas amostras registradas |
+| ✅ Adjacências OSPF | **FULL** nos dois enlaces |
+| ✅ Failover e failback | Comutação automática fibra → rádio → fibra demonstrada |
+| ✅ Ping matriz ↔ filial | **6/6** respostas · **0% de perda** · média **1,209 ms** |
+| ✅ Firewall | Telnet bloqueado com ICMP preservado |
+| ✅ Monitoramento | **8 hosts** no Zabbix (5 SNMP e 3 agentes) |
+| ✅ Rádio | CCQ de **99%** nas amostras das duas unidades |
+| ✅ Gêmeo digital | Modo ao vivo integrado ao Zabbix 7.0, testado no laboratório |
 
-Os resultados são de laboratório, não constituem SLA. O tempo exato de convergência não foi medido.
+<details>
+<summary><b>Limites da validação</b></summary>
 
-## Documentação e evidências
+<br>
 
-| Documento | Descrição |
-|---|---|
-| [Arquitetura e infraestrutura](docs/arquitetura.md) | Topologia física e lógica, OSPF, VLANs e serviços |
-| [Monitoramento e observabilidade](docs/monitoramento.md) | Zabbix, Grafana, SNMP, agentes e alertas |
-| [Testes e validação](docs/validacao.md) | Failover, failback, conectividade e resultados |
-| [Dashboards Grafana](dashboards/README.md) | Orientações de importação e configuração |
-| [Galeria de evidências](evidencias/README.md) | Capturas reais do monitoramento e dos mapas físicos |
+Resultados de laboratório: não constituem SLA. O tempo exato de convergência do OSPF e a ausência de perdas durante a transição não foram medidos. O ESXi não tem monitoramento próprio no Zabbix. Veja [docs/validacao.md](docs/validacao.md).
 
-Os cinco dashboards candidatos estão disponíveis em [Dashboards Grafana](dashboards/README.md): MikroTik, antenas, switch, servidores e NOC geral. Os arquivos ainda não foram homologados no ambiente final. A [galeria de evidências](evidencias/README.md) contém sete capturas reais do TCC. Os PDFs ainda precisam ser anexados.
+</details>
 
-## Configuração e automação
+<p align="center"><img src="assets/gemeo-failover-radio.png" alt="Gêmeo digital com a fibra indisponível e o tráfego pelo rádio" width="85%"></p>
 
-A pasta [scripts](scripts/README.md) reúne os registros públicos de RouterOS, Cisco IOS e automação Python via API Zabbix, com referências aos apêndices do TCC e instruções de validação.
+---
+
+## 📈 Monitoramento e dashboards
+
+O Debian da matriz centraliza o **Zabbix Server** e o **Grafana** e monitora as duas unidades: MikroTik, antenas e switch por SNMP, e servidores pelo Zabbix Agent.
+
+| Dashboard | Indicadores | JSON |
+|---|---|---|
+| 🛜 MikroTik | Disponibilidade, interfaces, tráfego e recursos | [abrir](dashboards/CYNFRA_MikroTik_Publico.json) |
+| 📡 Antenas | RSSI, CCQ, ruído e qualidade do enlace | [abrir](dashboards/CYNFRA_Antenas_Publico.json) |
+| 🔌 Switch | Mapa visual das 48 portas e indicadores | [abrir](dashboards/CYNFRA_Switch_Publico.json) |
+| 🖥️ Servidores | CPU, memória, disco e serviços | [abrir](dashboards/CYNFRA_Servidores_Publico.json) |
+| 🧭 NOC geral | Visão consolidada | [abrir](dashboards/CYNFRA_NOC_Candidato.json) |
+
+<table>
+<tr>
+<td width="50%"><img src="evidencias/02_mikrotik_mapa_visual.png" alt="Mapa visual do MikroTik"></td>
+<td width="50%"><img src="evidencias/03_antenas.png" alt="Monitoramento das antenas"></td>
+</tr>
+<tr>
+<td align="center"><sub>MikroTik · mapa visual das portas</sub></td>
+<td align="center"><sub>Antenas · RSSI, CCQ e ruído</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="evidencias/06_switch_mapa_48_portas.png" alt="Mapa de 48 portas do switch"></td>
+<td width="50%"><img src="evidencias/07_enlaces.png" alt="Enlaces de fibra e rádio"></td>
+</tr>
+<tr>
+<td align="center"><sub>Cisco · mapa de 48 portas</sub></td>
+<td align="center"><sub>Enlaces · fibra e rádio</sub></td>
+</tr>
+</table>
+
+📄 [docs/monitoramento.md](docs/monitoramento.md) · [Guia de importação dos dashboards](dashboards/README.md) · [Galeria completa de evidências](evidencias/README.md)
+
+---
+
+## 🛠️ Configurações e automação
 
 | Material | Arquivo |
 |---|---|
-| MikroTik matriz | [matriz.rsc](scripts/mikrotik/matriz.rsc) |
-| MikroTik filial | [filial.rsc](scripts/mikrotik/filial.rsc) |
-| Cisco Catalyst | [switch-core.txt](scripts/cisco/switch-core.txt) |
-| Alertas gerais Zabbix | [cynfra_alertas.py](scripts/zabbix/cynfra_alertas.py) |
-| Alertas das antenas | [cynfra_alertas_radios_zabbix.py](scripts/zabbix/cynfra_alertas_radios_zabbix.py) |
-| Debian e observabilidade | [Documentação](scripts/debian/README.md) |
+| MikroTik · matriz | [`scripts/mikrotik/matriz.rsc`](scripts/mikrotik/matriz.rsc) |
+| MikroTik · filial | [`scripts/mikrotik/filial.rsc`](scripts/mikrotik/filial.rsc) |
+| Cisco Catalyst | [`scripts/cisco/switch-core.txt`](scripts/cisco/switch-core.txt) |
+| Alertas gerais (API do Zabbix) | [`scripts/zabbix/cynfra_alertas.py`](scripts/zabbix/cynfra_alertas.py) |
+| Alertas das antenas | [`scripts/zabbix/cynfra_alertas_radios_zabbix.py`](scripts/zabbix/cynfra_alertas_radios_zabbix.py) |
+| Debian e serviços | [`scripts/debian/README.md`](scripts/debian/README.md) |
 
-Os registros de rede são referências sanitizadas, não backups completos. Os scripts Python requerem validação no ambiente de destino; o Compose original do Debian não foi recuperado.
+> As configurações são trechos de referência sanitizados, não backups completos. Revise antes de aplicar em qualquer ambiente. Veja [scripts/README.md](scripts/README.md).
 
-## Evidências visuais
+---
 
-### MikroTik — mapa visual das portas
+## 📁 Estrutura do repositório
 
-![Mapa visual MikroTik](evidencias/02_mikrotik_mapa_visual.png)
+```text
+cynfra-network-infrastructure/
+├── gemeo-digital/     → gêmeo digital interativo (index.html)
+├── docs/              → arquitetura, monitoramento, validação e gêmeo digital
+├── dashboards/        → JSONs do Grafana e guia de importação
+├── scripts/           → MikroTik, Cisco, automação Zabbix e Debian
+├── evidencias/        → capturas reais do laboratório
+└── assets/            → logo, capturas e animação do README
+```
 
-### Cisco Catalyst — mapa de 48 portas
+---
 
-![Mapa visual Cisco](evidencias/06_switch_mapa_48_portas.png)
+## 👥 Equipe
 
-### Antenas — matriz e filial
+<div align="center">
 
-![Monitoramento das antenas](evidencias/03_antenas.png)
+| Função | Integrantes |
+|---|---|
+| 🛠️ **Development Team** | Aleffe Lima · Marcos Angelo · Mateus Vasconcelos · **Samuel Silva** |
+| 🧭 **Scrum Master** | Emilly Linardi |
+| 🎯 **Product Owner** | Vinicius Chiorato |
+| 🎓 **Orientadores** | Thiago Kurimoto · Matheus Lino |
+| 🤝 **Mentores** | Jeison Trevisan · Marcos Cheles · Will Oliveira |
 
-[Ver galeria completa de evidências](evidencias/README.md). As capturas correspondem ao TCC e não à homologação dos JSONs candidatos.
+**SENAI São Caetano do Sul** · **CTI Brasil** (empresa proponente e mentora)
 
-## Créditos
+</div>
 
-**Equipe CYNFRA:** Aleffe Lima, Emilly Linardi, Marcos Angelo, Mateus Vasconcelos, Samuel Silva e Vinicius Chiorato.
+---
 
-**Orientadores:** Thiago Kurimoto e Matheus Lino.
-
-**Mentores:** Jeison Trevisan, Marcos Cheles e Will Oliveira.
-
-**Instituições:** SENAI São Caetano do Sul e CTI Brasil.
-
-Fonte técnica: TCC CYNFRA atualizado em 30/11/2026, capítulos 3–7 e anexos A–D.
-
-## Divulgação responsável
-
-Este repositório é uma apresentação acadêmica de portfólio. Não inclui credenciais, exports completos de equipamentos ou configurações de produção. Nenhuma licença de redistribuição foi presumida.
+<sub>🔐 <b>Divulgação responsável:</b> repositório acadêmico de portfólio. Não contém credenciais, comunidades SNMP, tokens ou exports completos de equipamentos. Os endereços exibidos são do laboratório (faixas privadas RFC 1918). Fonte técnica: TCC Cynfra, atualizado em 30/11/2026.</sub>
