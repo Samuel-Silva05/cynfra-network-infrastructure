@@ -93,9 +93,9 @@ O ponto alto do projeto é um **gêmeo digital isométrico** da infraestrutura, 
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph MATRIZ["MATRIZ · LAN 10.1.0.0/24 · VLAN 10"]
-    direction TB
+    direction LR
     RM["MikroTik RB760iGS · Matriz"]
     SW["Cisco Catalyst WS-C2960S-48TD-L"]
     ESX["VMware ESXi"]
@@ -103,7 +103,7 @@ flowchart LR
     WM["Windows Server Matriz · AD DS, DNS, DHCP, IIS"]
     WF["Windows Server Filial · DNS, DHCP, IIS · VLAN 20"]
     RM ---|"VLAN 10"| SW
-    SW ---|"Trunk 802.1Q · VLANs 10 e 20"| ESX
+    SW ---|"Trunk 10 + 20"| ESX
     ESX --- DEB
     ESX --- WM
     ESX --- WF
@@ -113,8 +113,8 @@ flowchart LR
     RF["MikroTik RB760iGS · Filial"]
   end
 
-  RM <-->|"Fibra óptica · OSPF custo 10 · principal"| RF
-  RM <-->|"Rádio PowerBeam M5 · OSPF custo 100 · contingência"| RF
+  RM <-->|"Fibra · custo 10"| RF
+  RM <-->|"Rádio · custo 100"| RF
   RF ---|"VLAN 20"| SW
 
   classDef rt fill:#0b1b45,stroke:#36d1ff,color:#e8f0ff
